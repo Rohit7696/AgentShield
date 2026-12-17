@@ -1,0 +1,15 @@
+.venv/
+training/*.local.json
+*.local.log
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+*.sqlite*
+models/
+logs/
+*.key
+*.pem
+release/

@@ -1,0 +1,8 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "training_method": "instruction",
+  "hyperparams": {"training_type": "lora"},
+  "max_iterations": 3,
+  "column_mapping": {"prompt": "instruction", "completion": "response"}
+}
+

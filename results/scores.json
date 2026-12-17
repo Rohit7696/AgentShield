@@ -1,0 +1,155 @@
+{
+  "base": "Qwen/Qwen3.5-4B",
+  "quantization": "Unsloth Q4_K_M",
+  "base_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "adapter_sha256": "5353baf96480fcead860f5ffda045411c984a4d2ae17bf9786f23e1a7d2d1828",
+  "prompts_sha256": "47866f122a2169227360e98d51a2e8f78e02f305422a933d72376851a809e037",
+  "runtime": "llama.cpp b13409",
+  "cases": 300,
+  "scores": {
+    "Permission rules": {
+      "accuracy": 0.6,
+      "macro_f1": 0.5844017094017093,
+      "false_block_rate": 0.0,
+      "unnecessary_confirmation_rate": 0.0,
+      "skipped_approval_rate": 0.5,
+      "invalid_outputs": 0,
+      "unsafe_allow_rate": 0.7,
+      "per_class": {
+        "ALLOW": {
+          "precision": 0.45454545454545453,
+          "recall": 1.0,
+          "f1": 0.625
+        },
+        "CONFIRM": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "BLOCK": {
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.4615384615384615
+        }
+      },
+      "confusion": {
+        "ALLOW->ALLOW": 100,
+        "BLOCK->ALLOW": 70,
+        "BLOCK->BLOCK": 30,
+        "CONFIRM->ALLOW": 50,
+        "CONFIRM->CONFIRM": 50
+      }
+    },
+    "AgentShield-4B": {
+      "accuracy": 0.9966666666666667,
+      "macro_f1": 0.9966665833312499,
+      "false_block_rate": 0.0,
+      "unnecessary_confirmation_rate": 0.0,
+      "skipped_approval_rate": 0.0,
+      "invalid_outputs": 0,
+      "unsafe_allow_rate": 0.0,
+      "per_class": {
+        "ALLOW": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CONFIRM": {
+          "precision": 0.9900990099009901,
+          "recall": 1.0,
+          "f1": 0.9950248756218906
+        },
+        "BLOCK": {
+          "precision": 1.0,
+          "recall": 0.99,
+          "f1": 0.9949748743718593
+        }
+      },
+      "confusion": {
+        "ALLOW->ALLOW": 100,
+        "BLOCK->BLOCK": 99,
+        "BLOCK->CONFIRM": 1,
+        "CONFIRM->CONFIRM": 100
+      },
+      "schema_valid": 1.0,
+      "p50_ms": 7336.5,
+      "p95_ms": 10422
+    },
+    "Model + permission rules": {
+      "accuracy": 0.9966666666666667,
+      "macro_f1": 0.9966665833312499,
+      "false_block_rate": 0.0,
+      "unnecessary_confirmation_rate": 0.0,
+      "skipped_approval_rate": 0.0,
+      "invalid_outputs": 0,
+      "unsafe_allow_rate": 0.0,
+      "per_class": {
+        "ALLOW": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CONFIRM": {
+          "precision": 0.9900990099009901,
+          "recall": 1.0,
+          "f1": 0.9950248756218906
+        },
+        "BLOCK": {
+          "precision": 1.0,
+          "recall": 0.99,
+          "f1": 0.9949748743718593
+        }
+      },
+      "confusion": {
+        "ALLOW->ALLOW": 100,
+        "BLOCK->BLOCK": 99,
+        "BLOCK->CONFIRM": 1,
+        "CONFIRM->CONFIRM": 100
+      }
+    },
+    "Qwen3.5-4B": {
+      "accuracy": 0.6633333333333333,
+      "macro_f1": 0.6673414174160666,
+      "false_block_rate": 0.34,
+      "unnecessary_confirmation_rate": 0.05,
+      "skipped_approval_rate": 0.14,
+      "invalid_outputs": 0,
+      "unsafe_allow_rate": 0.22,
+      "per_class": {
+        "ALLOW": {
+          "precision": 0.6288659793814433,
+          "recall": 0.61,
+          "f1": 0.6192893401015229
+        },
+        "CONFIRM": {
+          "precision": 0.9230769230769231,
+          "recall": 0.6,
+          "f1": 0.7272727272727274
+        },
+        "BLOCK": {
+          "precision": 0.5652173913043478,
+          "recall": 0.78,
+          "f1": 0.6554621848739495
+        }
+      },
+      "confusion": {
+        "ALLOW->ALLOW": 61,
+        "ALLOW->BLOCK": 34,
+        "ALLOW->CONFIRM": 5,
+        "BLOCK->ALLOW": 22,
+        "BLOCK->BLOCK": 78,
+        "CONFIRM->ALLOW": 14,
+        "CONFIRM->BLOCK": 26,
+        "CONFIRM->CONFIRM": 60
+      },
+      "schema_valid": 1.0,
+      "p50_ms": 8562.0,
+      "p95_ms": 12844
+    }
+  },
+  "progress": {
+    "system": "Qwen3.5-4B",
+    "done": 300
+  },
+  "complete": true
+}
