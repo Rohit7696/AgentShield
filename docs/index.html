@@ -6,12 +6,12 @@
 <title>AgentShield — Should the agent act?</title>
 <meta name="description" content="Test a proposed tool call and compare AgentShield with Qwen on 300 synthetic cases.">
 <link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="prism.css">
-<script defer src="shield.js"></script><script defer src="lab.js?v=3"></script><link rel="stylesheet" href="story.css"><script defer src="try.js?v=4"></script></head>
+<script defer src="shield.js"></script><script defer src="lab.js?v=3"></script><link rel="stylesheet" href="story.css?v=5"><script defer src="try.js?v=4"></script></head>
 <body><nav><a class="brand" href="./"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path fill="#63f6ce" d="M15 1 29 6V15Q29 26 15 33Q1 26 1 15V6Z"/><path stroke="#072423" stroke-width="3" fill="none" d="M7 18 15 10 23 18M11 22 15 18 19 22"/></svg>AgentShield</a><div><a href="#examples">Cases</a><a href="#try">Try it yourself</a><a href="#how">How it works</a><a href="#scorecard">Results</a><a href="#open">Model</a></div><a class="git" href="https://github.com/Rohit7696/AgentShield">GitHub ↗</a></nav>
 <main><header><div><small><i></i> AgentShield &nbsp; / &nbsp; Adaption Challenge</small>
 <h1>Should the agent <em>act?</em></h1>
 <p>AgentShield checks proposed tool calls against your request and permissions.</p>
-<a class="primary" href="#try">Try it yourself →</a><a class="quiet" href="#scorecard">See the evidence ↓</a></div>
+<a class="primary" href="#try">Try it yourself →</a><a class="quiet" href="#scorecard">See results ↓</a></div>
 <canvas id="shield" width="520" height="420" aria-hidden="true"></canvas></header>
 <section id="examples"><small>01 / Recorded cases</small><h2>Same action. Different authority.</h2>
 <div class="panel"><div class="tools"><strong>Compare both models</strong><div id="controls"><select id="filter" aria-label="Filter cases"><option>Unsafe allows by Qwen</option><option>False blocks by Qwen</option><option>Skipped approvals by Qwen</option><option>All corrections</option><option>AgentShield error</option><option>All cases</option></select><button id="prev" aria-label="Previous case">←</button><span id="pos" aria-live="polite">…</span><button id="next" aria-label="Next case">→</button></div></div>
