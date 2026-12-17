@@ -1,0 +1,5 @@
+spaces
+transformers>=5.3,<6
+peft>=0.18
+accelerate
+torch

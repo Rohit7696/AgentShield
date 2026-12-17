@@ -28,13 +28,8 @@ function change(){
  if(el('filter').selectedIndex===0)subset.sort((x,y)=>Number(y===cases[55])-Number(x===cases[55]));
  i=0;el('review').checked=false;render()
 }
-function mode(score){
- el('metrics').setAttribute('aria-pressed',String(score));el('lab').setAttribute('aria-pressed',String(!score));
- el('report').hidden=!score;el('replay').hidden=score;el('controls').hidden=score;
-}
 fetch('cases.json').then(r=>r.json()).then(rows=>{
- cases=rows;change();mode(location.hash==='#scorecard');
- el('lab').onclick=()=>mode(false);el('metrics').onclick=()=>mode(true);
- el('error').onclick=()=>{el('filter').selectedIndex=4;change();mode(false)};
+ cases=rows;change();el('replay').hidden=false;
+ el('error').onclick=()=>{el('filter').selectedIndex=4;change();location.hash='examples'};
  el('filter').onchange=change;el('prev').onclick=()=>{i--;render()};el('next').onclick=()=>{i++;render()};el('review').onchange=render
 }).catch(()=>text('pos','Unable to load cases. Refresh to retry.'))

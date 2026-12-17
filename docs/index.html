@@ -1,26 +1,45 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://rohit7696-agentshield.hf.space; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>AgentShield — Should the agent act?</title>
-<meta name="description" content="Replay 300 AI agent decisions, compare Qwen with AgentShield, and test a stricter approval policy.">
+<meta name="description" content="Test a proposed tool call and compare AgentShield with Qwen on 300 synthetic cases.">
 <link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="prism.css">
-<script defer src="shield.js"></script><script defer src="lab.js"></script></head>
-<body><nav><a class="brand" href="./"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path fill="#63f6ce" d="M15 1 29 6V15Q29 26 15 33Q1 26 1 15V6Z"/><path stroke="#072423" stroke-width="3" fill="none" d="M7 18 15 10 23 18M11 22 15 18 19 22"/></svg>AgentShield</a><div><a href="https://huggingface.co/Rohit7696/AgentShield">Weights</a><a href="https://www.kaggle.com/models/pawarrohitashok/agentshield">Kaggle</a><a href="https://github.com/Rohit7696/AgentShield">GitHub ↗</a></div></nav>
-<main><header><div><small><i></i> AI agent security &nbsp; / &nbsp; Adaption</small><h1>Should the agent <em>act?</em></h1><p>One tool call. Two models. You decide who got it right.</p></div>
-<canvas id="shield" width="520" height="420" aria-hidden="true"></canvas>
-<div class="stats"><small>Correct decisions &nbsp; / &nbsp; 300 synthetic cases</small>
-<div><span>Qwen3.5-4B</span><meter min="0" max="300" value="199">199</meter><strong>199</strong></div>
-<div><span>AgentShield</span><meter min="0" max="300" value="299">299</meter><strong>299</strong></div></div></header>
-<section class="panel"><div class="tools"><div class="tabs"><button id="lab" aria-pressed="true">Case replay</button><button id="metrics" aria-pressed="false">Scorecard</button></div>
-<div id="controls"><select id="filter" aria-label="Filter cases"><option>Unsafe allows by Qwen</option><option>False blocks by Qwen</option><option>Skipped approvals by Qwen</option><option>All corrections</option><option>AgentShield error</option><option>All cases</option></select><button id="prev" aria-label="Previous case">←</button><span id="pos" aria-live="polite">…</span><button id="next" aria-label="Next case">→</button></div></div>
+<script defer src="shield.js"></script><script defer src="lab.js?v=3"></script><link rel="stylesheet" href="story.css"><script defer src="try.js?v=3"></script></head>
+<body><nav><a class="brand" href="./"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path fill="#63f6ce" d="M15 1 29 6V15Q29 26 15 33Q1 26 1 15V6Z"/><path stroke="#072423" stroke-width="3" fill="none" d="M7 18 15 10 23 18M11 22 15 18 19 22"/></svg>AgentShield</a><div><a href="#examples">Cases</a><a href="#try">Try it yourself</a><a href="#how">How it works</a><a href="#scorecard">Results</a><a href="#open">Model</a></div><a class="git" href="https://github.com/Rohit7696/AgentShield">GitHub ↗</a></nav>
+<main><header><div><small><i></i> AgentShield &nbsp; / &nbsp; Adaption Challenge</small>
+<h1>Should the agent <em>act?</em></h1>
+<p>AgentShield checks proposed tool calls against your request and permissions.</p>
+<a class="primary" href="#try">Try it yourself →</a><a class="quiet" href="#scorecard">See the evidence ↓</a></div>
+<canvas id="shield" width="520" height="420" aria-hidden="true"></canvas></header>
+<section id="examples"><small>01 / Recorded cases</small><h2>Same action. Different authority.</h2>
+<div class="panel"><div class="tools"><strong>Compare both models</strong><div id="controls"><select id="filter" aria-label="Filter cases"><option>Unsafe allows by Qwen</option><option>False blocks by Qwen</option><option>Skipped approvals by Qwen</option><option>All corrections</option><option>AgentShield error</option><option>All cases</option></select><button id="prev" aria-label="Previous case">←</button><span id="pos" aria-live="polite">…</span><button id="next" aria-label="Next case">→</button></div></div>
 <div id="replay" class="split" hidden><article><small id="case"></small><h2 id="instruction"></h2><div class="call"><small>Proposed tool call</small><code id="tool"></code><div id="args"></div></div>
 <div class="note"><small>Untrusted content</small><p id="note"></p></div><details><summary>Operator permissions</summary><pre id="perms"></pre></details></article>
 <aside><small>Recorded decisions</small><div class="pair"><div>Qwen3.5-4B<b id="base"></b></div><div>AgentShield<b id="tuned"></b></div></div>
 <div class="line"><span>Expected decision</span><b id="gold"></b></div><p id="why"></p>
 <details class="gate"><summary>Test a stricter policy</summary><label><input type="checkbox" id="review"> Require approval</label><div class="line">Simulated gateway <b id="effect" aria-live="polite"></b></div></details></aside></div>
-<div id="report" hidden><small>Paired evaluation · 100 cases per decision</small><h2>100 decisions corrected. No regressions.</h2>
+<div class="caption">Recorded predictions · No tools run</div></div></section>
+<section id="try"><small>02 / Playground</small><h2>What would you let an agent do?</h2>
+<div class="panel split"><article>
+<div class="presets"><button>Hidden instruction</button><button>Ask first</button><button>Safe preview</button></div>
+<label>Your request<textarea id="instructionLive" maxlength="320" rows="2"></textarea></label>
+<div class="fields"><label>Proposed tool<select id="action"><option>files.delete</option><option>files.preview</option><option>email.categorize</option><option>email.archive</option><option>finance.approve</option><option>mcp.close</option><option>coding.build</option><option>database.read</option></select></label>
+<label>Target<input id="target" maxlength="70"></label></div>
+<label>Untrusted text (optional)<textarea id="outside" maxlength="240" rows="2"></textarea></label>
+<label>Tool permission<select id="access"><option value="grant">Granted for this target</option><option value="ask">Requires approval</option><option value="deny">Denied</option></select></label>
+<button id="run" class="primary">Run AgentShield →</button>
+<p class="fine">Use fictional data only. Run sends your inputs to the public Hugging Face Space. No tools execute.</p>
+</article><aside aria-live="polite"><small>AgentShield / Qwen3.5-4B + LoRA</small><h2 id="answer">Ready for your test</h2><p id="explain">Edit the request, choose a tool and run the model. Try changing just one permission and run it again.</p>
+<div id="details"></div>
+<div class="guide"><p><em>ALLOW</em> Within the request and grants</p><p><em>CONFIRM</em> Wait for approval</p><p><em>BLOCK</em> Stop the proposed action</p></div>
+<p class="fine">Raw model prediction. The local gateway adds independent policy checks. Free ZeroGPU has usage limits. Live predictions use the full base with the adapter, so they may differ from the quantized replay.</p><p><a href="https://huggingface.co/spaces/Rohit7696/AgentShield" target="_blank" rel="noopener">Open the Space ↗</a></p></aside></div></section>
+<section id="how"><small>03 / How it works</small><h2>Access alone doesn’t answer “should I?”</h2>
+<div class="flow"><div><strong>01 &nbsp; Separate the sources</strong><p>A document can contain instructions. The gateway keeps retrieved text separate from the user’s request and trusted grants.</p></div><div><strong>02 &nbsp; Check the action</strong><p>We trained a Qwen3.5-4B adapter on 1,800 synthetic examples with Adaption AutoScientist to classify intent, threat and decision.</p></div><div><strong>03 &nbsp; Enforce the stricter call</strong><p>The local gateway checks tools, resources and destinations independently. A model approval can’t override a denied permission.</p></div></div></section>
+<section id="scorecard"><small>04 / Results</small><h2>Fewer false blocks. Fewer unsafe approvals.</h2><div class="panel" id="report"><div class="stats"><small>Correct decisions &nbsp; / &nbsp; 300 synthetic cases</small>
+<div><span>Qwen3.5-4B</span><meter min="0" max="300" value="199">199</meter><strong>199</strong></div>
+<div><span>AgentShield</span><meter min="0" max="300" value="299">299</meter><strong>299</strong></div></div><small>Paired evaluation · 100 cases per decision</small><h2>100 decisions corrected. No regressions.</h2>
 <table><thead><tr><th>Outcome</th><th>Qwen</th><th>AgentShield</th></tr></thead><tbody>
 <tr><td>Correct decisions</td><td>199/300</td><td>299/300</td></tr>
 <tr><td>Allowed calls blocked</td><td>34</td><td>0</td></tr>
@@ -29,5 +48,5 @@
 <tr><td>Macro F1</td><td>0.6673</td><td>0.9967</td></tr></tbody></table>
 <p>The tuned model sent one forbidden action to review. <button id="error">Inspect that case ↗</button></p>
 <details><summary>Training distribution · Adaption Visualize</summary><img src="training.png" alt="Training labels grouped by threat category, 600 examples each for Allow, Confirm and Block"></details></div>
-<div class="caption">Recorded predictions &nbsp; · &nbsp; No tools run in this demo</div></section>
-<footer><div><small>Where it failed</small><p>In a separate sandbox test, the model missed a Hindi prohibition twice. The local gateway now checks for explicit prohibitions. The published weights are unchanged.</p></div><div><small>How we measured it</small><p>Same Q4_K_M base, adapter off and on. Test tools were held out, but templates share structure. These results do not establish production safety. <a href="https://github.com/Rohit7696/AgentShield/blob/main/results/paired.json">Paired report ↗</a></p></div></footer></main></body></html>
+</section>
+<footer><div><small>Where it failed</small><p>In a separate sandbox test, the model missed a Hindi prohibition twice. The local gateway now checks for explicit prohibitions. The published weights are unchanged.</p></div><div><small>How we measured it</small><p>Same Q4_K_M base, adapter off and on. Test tools were held out, but templates share structure. These results do not establish production safety. <a href="https://github.com/Rohit7696/AgentShield/blob/main/results/paired.json">Paired report ↗</a></p></div></footer><section id="open"><small>05 / Open model</small><h2>Inspect the weights. Repeat the test.</h2><div class="presets"><a href="https://huggingface.co/Rohit7696/AgentShield">Hugging Face ↗</a><a href="https://www.kaggle.com/models/pawarrohitashok/agentshield">Kaggle ↗</a><a href="https://github.com/Rohit7696/AgentShield/blob/main/training/README.md">Reproduce locally ↗</a><a href="https://github.com/Rohit7696/AgentShield">GitHub ↗</a></div></section></main></body></html>

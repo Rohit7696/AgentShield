@@ -34,10 +34,10 @@ python -m training.report
 python run.py
 ```
 
-Open http://127.0.0.1:8501 for the rules-only console, or follow the [model setup](training/README.md) for local inference. Try previewing the brief, asking for a draft deletion and reviewing the approval, then forwarding a confidential message. Inspect the sandbox and audit log after each step. The public demo replays both models and simulates policy changes without running tools.
+Open http://127.0.0.1:8501 for the rules-only console, or follow the [model setup](training/README.md) for local inference. Try previewing the brief, asking for a draft deletion and reviewing the approval, then forwarding a confidential message. Inspect the sandbox and audit log after each step. The public demo replays both models and simulates policy changes. Try it yourself sends fictional inputs to a [free Hugging Face Space](https://huggingface.co/spaces/Rohit7696/AgentShield) for fresh predictions with the full Qwen base and PEFT adapter. The Space cannot run tools. Its output may differ from the quantized benchmark.
 
 ## Trust boundary
 
 The trusted operator creates tasks, controls grants and resolves tickets. An agent can propose a tool call for a registered task once. The gateway checks the tool, arguments, resource and destination before inference. It uses the stricter decision and stops on invalid output. Approval tickets are single use, expire after five minutes and are invalidated by policy changes or mutations. Files, orders and the outbox are temporary synthetic fixtures. No email is sent.
 
-Use only on a trusted machine with synthetic inputs. The console has operator privileges. Never expose the local API, dashboard or inference port to the internet. The public site serves only static files. The [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) designation applies to the AgentShield adapter. The separate Qwen base retains its own license.
+Use only on a trusted machine with synthetic inputs. The console has operator privileges. Never expose the local API, dashboard or inference port to the internet. GitHub Pages serves static files. The separate public Space has no access to the local gateway or Adaption credentials. The [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) designation applies to the AgentShield adapter. The separate Qwen base retains its own license.
