@@ -41,7 +41,7 @@
    if(!instruction||!resource)return show('Missing input','Enter a request and a target.');
    const controls=[...inputs,...presets,$('run')];
    controls.forEach(c=>c.disabled=true);
-   show('Checking intent…','Waiting for the model. You can browse the recorded cases below while it runs.');
+   show('Checking intent…','Waiting for the model. You can browse the recorded cases above while it runs.');
    if(matchMedia('(max-width:690px)').matches)$('answer').scrollIntoView({block:'center'});
    try{
      const url='https://rohit7696-agentshield.hf.space/gradio_api/call/predict';

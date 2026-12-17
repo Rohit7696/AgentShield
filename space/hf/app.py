@@ -43,7 +43,7 @@ def build(d):
 BASE = "Qwen/Qwen3.5-4B"
 tokenizer = AutoTokenizer.from_pretrained(BASE)
 base = AutoModelForImageTextToText.from_pretrained(BASE, dtype=torch.bfloat16)
-model = PeftModel.from_pretrained(base, "Rohit7696/AgentShield").eval()
+model = PeftModel.from_pretrained(base, "Rohit7696/AgentShield", torch_device="cpu").eval()
 hits = defaultdict(deque)
 hits_lock = threading.Lock()
 
