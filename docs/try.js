@@ -55,7 +55,16 @@
      if(!/^[a-f0-9-]{16,64}$/i.test(out.event_id))throw Error();
      const stream=await fetch(url+'/'+out.event_id,opts);
      if(!stream.ok)throw Error();
-     const line=(await stream.text()).match(/event: complete\r?\ndata: (.+)/);
+     const events=await stream.text();
+     if(/quota exceeded|exceeded your ZeroGPU|Hourly free demo limit/i.test(events)){
+       show('Free limit reached','Open the Space and sign in to Hugging Face to use your account quota. You can also explore all 300 recorded cases above.');
+       const link=document.createElement('a');
+       link.href='https://huggingface.co/spaces/Rohit7696/AgentShield';
+       link.target='_blank';link.rel='noopener';link.textContent='Open AgentShield on Hugging Face ↗';
+       $('details').append(link);
+       return;
+     }
+     const line=events.match(/event: complete\r?\ndata: (.+)/);
      if(!line)throw Error();
      out=JSON.parse(line[1])[0];
      if(!['ALLOW','CONFIRM','BLOCK'].includes(out.decision)||!Object.hasOwn(reasons,out.threat_category))throw Error();
